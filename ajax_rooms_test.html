@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AJAX Room Test</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #rooms {
+            margin-top: 20px;
+        }
+
+        .room {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Available Hotel Rooms</h1>
+
+    <button id="loadRooms">
+        Load Rooms
+    </button>
+
+    <div id="rooms"></div>
+
+
+    <script>
+
+        document.getElementById("loadRooms").addEventListener(
+            "click",
+            function () {
+
+                const roomsContainer =
+                    document.getElementById("rooms");
+
+                roomsContainer.innerHTML =
+                    "<p>Loading rooms...</p>";
+
+
+                fetch("api_rooms.php")
+
+                    .then(function (response) {
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                "Server error: " + response.status
+                            );
+
+                        }
+
+                        return response.json();
+
+                    })
+
+                    .then(function (data) {
+
+                        if (!data.success) {
+
+                            throw new Error(
+                                data.message ||
+                                "Unable to load rooms."
+                            );
+
+                        }
+
+                        roomsContainer.innerHTML = "";
+
+
+                        data.rooms.forEach(function (room) {
+
+                            const roomDiv =
+                                document.createElement("div");
+
+                            roomDiv.className = "room";
+
+
+                            roomDiv.innerHTML = `
+                                <strong>${room.room_name}</strong><br>
+                                Room Number: ${room.room_number}<br>
+                                Type: ${room.type}<br>
+                                Price: ${room.price_per_night} RWF<br>
+                                Status: ${room.status}
+                            `;
+
+
+                            roomsContainer.appendChild(roomDiv);
+
+                        });
+
+                    })
+
+                    .catch(function (error) {
+
+                        console.error(error);
+
+                        roomsContainer.innerHTML =
+                            "<p>Unable to load rooms.</p>";
+
+                    });
+
+            }
+
+        );
+
+    </script>
+
+</body>
+
+</html>

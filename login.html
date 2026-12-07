@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login - Albertum Hotel</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family:
+                "Bookman Old Style",
+                Bookman,
+                Georgia,
+                serif;
+        }
+
+        /* ==============================
+           LOGIN PAGE HEADER
+           ============================== */
+
+        .site-header {
+            background: #092A3D !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 9999 !important;
+
+            width: 100% !important;
+            box-sizing: border-box !important;
+
+            padding: 18px 5% !important;
+
+            display: block !important;
+        }
+
+        .site-header .header-container {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+
+            box-sizing: border-box !important;
+        }
+
+        .site-header h1 {
+            margin: 0 !important;
+            padding: 0 !important;
+
+            flex: 0 0 auto !important;
+
+            text-align: left !important;
+        }
+
+        .site-title {
+            margin: 0 !important;
+
+            color: #ffffff !important;
+            text-decoration: none !important;
+
+            font-family:
+                "Bookman Old Style",
+                Bookman,
+                Georgia,
+                serif !important;
+
+            font-size: 28px !important;
+            font-weight: bold !important;
+
+            line-height: 1.2 !important;
+
+            white-space: nowrap !important;
+
+            display: inline-block !important;
+        }
+
+        .site-title:hover {
+            color: #198754 !important;
+            text-decoration: none !important;
+        }
+
+        .site-header nav {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+
+            gap: 18px !important;
+
+            margin: 0 0 0 auto !important;
+            padding: 0 !important;
+
+            flex: 0 0 auto !important;
+        }
+
+        .site-header nav a {
+            color: #ffffff !important;
+            text-decoration: none !important;
+
+            font-family:
+                "Bookman Old Style",
+                Bookman,
+                Georgia,
+                serif !important;
+
+            font-weight: bold !important;
+            white-space: nowrap !important;
+        }
+
+        .site-header nav a:hover {
+            color: #198754 !important;
+            text-decoration: none !important;
+        }
+
+        /* ==============================
+           LOGIN PAGE
+           ============================== */
+
+        .login-page {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 20px;
+            box-sizing: border-box;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.12);
+
+            border-top: 6px solid #198754;
+
+            box-sizing: border-box;
+        }
+
+        .login-card h2 {
+            margin: 0 0 10px;
+            text-align: center;
+            color: #092A3D;
+            font-size: 28px;
+        }
+
+        .login-intro {
+            text-align: center;
+            color: #666666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .login-form label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #092A3D;
+            font-weight: bold;
+        }
+
+        .login-form input[type="email"],
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 13px 14px;
+
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+
+            font-family:
+                "Bookman Old Style",
+                Bookman,
+                Georgia,
+                serif;
+
+            font-size: 15px;
+
+            outline: none;
+
+            box-sizing: border-box;
+        }
+
+        .login-form input:focus {
+            border-color: #198754;
+
+            box-shadow:
+                0 0 0 3px rgba(25, 135, 84, 0.12);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .form-buttons button {
+            flex: 1;
+
+            padding: 13px;
+
+            border-radius: 6px;
+
+            font-family:
+                "Bookman Old Style",
+                Bookman,
+                Georgia,
+                serif;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+        .login-button {
+            background: #198754;
+            color: #ffffff;
+            border: 1px solid #198754;
+        }
+
+        .login-button:hover {
+            background: #157347;
+            border-color: #157347;
+        }
+
+        .clear-button {
+            background: #092A3D;
+            color: #ffffff;
+            border: 1px solid #092A3D;
+        }
+
+        .clear-button:hover {
+            background: #ffffff;
+            color: #092A3D;
+        }
+
+        .account-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .account-link a {
+            color: #198754;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .account-link a:hover {
+            text-decoration: underline;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 12px;
+            color: #555555;
+        }
+
+        .register-link a {
+            color: #092A3D;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            color: #198754;
+            text-decoration: underline;
+        }
+
+        /* ==============================
+           FOOTER
+           ============================== */
+
+        footer {
+            background: #092A3D !important;
+            color: #ffffff !important;
+            text-align: center;
+        }
+
+        /* ==============================
+           MOBILE
+           ============================== */
+
+        @media (max-width: 1000px) {
+
+            .site-header .header-container {
+                flex-direction: column !important;
+                gap: 15px !important;
+                text-align: center !important;
+            }
+
+            .site-header h1 {
+                text-align: center !important;
+            }
+
+            .site-title {
+                white-space: normal !important;
+                font-size: 25px !important;
+            }
+
+            .site-header nav {
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                margin-left: 0 !important;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .login-page {
+                padding: 30px 15px;
+            }
+
+            .login-card {
+                padding: 28px 20px;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            .site-title {
+                font-size: 21px !important;
+            }
+
+            .site-header nav {
+                gap: 12px !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="guest-page">
+
+
+<header class="site-header">
+
+    <div class="header-container">
+
+        <h1>
+
+            <a
+                href="index.php"
+                class="site-title"
+            >
+                Online Hotel Reservation System
+            </a>
+
+        </h1>
+
+
+        <nav>
+
+            <a href="index.php">
+                HOME
+            </a>
+
+            <a href="services.php">
+                OUR SERVICES
+            </a>
+
+            <a href="about.php">
+                ABOUT US
+            </a>
+
+            <a href="contact.php">
+                CONTACT US
+            </a>
+
+            <a href="login.html">
+                LOGIN
+            </a>
+
+            <a href="register.html">
+                REGISTER
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="login-page">
+
+    <div class="login-card">
+
+        <h2>
+            Guest Login
+        </h2>
+
+        <p class="login-intro">
+            Log in to access your Albertum Hotel
+            reservation account.
+        </p>
+
+
+        <form
+            class="login-form"
+            action="login.php"
+            method="post"
+        >
+
+            <label for="email">
+                Email:
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label for="password">
+                Password:
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+
+            <div class="form-buttons">
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Login
+                </button>
+
+                <button
+                    type="reset"
+                    class="clear-button"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <p class="account-link">
+
+            <a href="forgot_password.php">
+                Forgot your password?
+            </a>
+
+        </p>
+
+
+        <p class="register-link">
+
+            Don't have an account?
+
+            <a href="register.html">
+                Register here
+            </a>
+
+        </p>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 Albertum Hotel |
+            Online Hotel Reservation System
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>
