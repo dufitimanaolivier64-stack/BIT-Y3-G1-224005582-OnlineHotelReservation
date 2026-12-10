@@ -38,7 +38,7 @@ define(
 
 define(
     "SMTP_USERNAME",
-    "dufitimanaolivier64@gmail.com"
+    "MYGMAIL"
 );
 
 
@@ -53,7 +53,7 @@ define(
 
 define(
     "SMTP_PASSWORD",
-    "ourn aies zxso cfiw"
+    "SMTPPASSWORD"
 );
 
 
